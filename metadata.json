@@ -1,0 +1,8 @@
+{
+  "name": "خُصومات - Discounts App",
+  "description": "منصة رقمية متكاملة لتوصيل المستهلكين بأصحاب المشاريع من خلال نظام عروض وتخفيضات ذكي.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "App user (Customer or Business Owner)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "phone": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["customer", "business"] },
+        "qrCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "phone", "type"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Business profile details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "logo": { "type": "string" },
+        "location": { "type": "object" },
+        "socialLinks": { "type": "object" }
+      },
+      "required": ["id", "userId", "name", "category"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Discount offer created by a business",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "businessId": { "type": "string" },
+        "title": { "type": "string" },
+        "discountPercent": { "type": "number" },
+        "startDate": { "type": "string", "format": "date-time" },
+        "endDate": { "type": "string", "format": "date-time" },
+        "image": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "businessId", "title", "discountPercent", "endDate"]
+    },
+    "QRScan": {
+      "title": "QRScan",
+      "description": "Record of a QR code scan for a discount",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "businessId": { "type": "string" },
+        "offerId": { "type": "string" },
+        "scannedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "businessId", "offerId", "scannedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/businesses/{businessId}": {
+      "schema": "Business",
+      "description": "Business profiles"
+    },
+    "/offers/{offerId}": {
+      "schema": "Offer",
+      "description": "Discount offers"
+    },
+    "/qr_scans/{scanId}": {
+      "schema": "QRScan",
+      "description": "Scan history"
+    }
+  }
+}
